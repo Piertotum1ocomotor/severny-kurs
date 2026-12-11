@@ -2,7 +2,7 @@ html { scroll-padding-top: 60px; }
 .showcase {
   position: sticky;
   top: 0;
-  z-index: 15;
+  z-index: 19;
   display: flex;
   justify-content: center;
   padding: 7px 8px;
@@ -15,9 +15,9 @@ html { scroll-padding-top: 60px; }
 }
 .showcase > div {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 2px;
-  width: min(100%, 366px);
+  width: min(100%, 486px);
   padding: 3px;
   background: #e5e8ed;
   border-radius: 10px;
@@ -33,10 +33,18 @@ html { scroll-padding-top: 60px; }
 .showcase a:hover { background: #ffffffb0; color: #19212c; }
 .showcase a[aria-current] { background: #202a39; color: white; }
 .showcase a:focus-visible { outline: 2px solid #236ae5; outline-offset: 1px; }
-.showcase ~ .skip-link:focus { top: 63px; }
+.variant-page { position: relative; }
+.variant-page .skip-link:focus { top: 63px; }
 .product-grid[hidden], .product-grid article[hidden], .empty-state[hidden] { display:none !important; }
 @media (max-width: 450px) {
   .showcase { font-size: 13px; padding: 5px 6px; }
   .showcase a { padding-block: 11px; }
 }
 @media (prefers-reduced-motion: reduce) { .showcase a { transition: none; } }
+@media (max-width: 360px) {
+  .showcase { font-size: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .showcase a[aria-current] { animation: selected-design .2s ease-out; }
+  @keyframes selected-design { from { background-color:#46566c; } to { background-color:#202a39; } }
+}
