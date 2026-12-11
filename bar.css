@@ -1,0 +1,42 @@
+html { scroll-padding-top: 60px; }
+.showcase {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  display: flex;
+  justify-content: center;
+  padding: 7px 8px;
+  background: #f6f7f9;
+  border-bottom: 1px solid #dce0e6;
+  color: #404855;
+  font: 550 14px/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  letter-spacing: normal;
+  color-scheme: light;
+}
+.showcase > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  width: min(100%, 366px);
+  padding: 3px;
+  background: #e5e8ed;
+  border-radius: 10px;
+}
+.showcase a {
+  text-align: center;
+  padding: 9px 0;
+  border-radius: 7px;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color .18s, color .18s;
+}
+.showcase a:hover { background: #ffffffb0; color: #19212c; }
+.showcase a[aria-current] { background: #202a39; color: white; }
+.showcase a:focus-visible { outline: 2px solid #236ae5; outline-offset: 1px; }
+.showcase ~ .skip-link:focus { top: 63px; }
+.product-grid[hidden], .product-grid article[hidden], .empty-state[hidden] { display:none !important; }
+@media (max-width: 450px) {
+  .showcase { font-size: 13px; padding: 5px 6px; }
+  .showcase a { padding-block: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .showcase a { transition: none; } }
